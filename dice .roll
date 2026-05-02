@@ -1,0 +1,60 @@
+
+#include <stdio.h>
+#include <stdlib.h>
+#include <time.h>
+
+int main() {
+    int choice, dice, rolls, guess;
+
+    srand(time(0)); // Seed random number
+
+    while(1) {
+        printf("\n--- Dice Simulator ---\n");
+        printf("1. Roll Dice Once\n");
+        printf("2. Roll Multiple Times\n");
+        printf("3. Guess the Number\n");
+        printf("4. Exit\n");
+        printf("Enter choice: ");
+        scanf("%d", &choice);
+
+        switch(choice) {
+
+            case 1:
+                dice = (rand() % 6) + 1;
+                printf("You rolled: %d\n", dice);
+                break;
+
+            case 2:
+                printf("Enter number of rolls: ");
+                scanf("%d", &rolls);
+
+                for(int i = 1; i <= rolls; i++) {
+                    dice = (rand() % 6) + 1;
+                    printf("Roll %d: %d\n", i, dice);
+                }
+                break;
+
+            case 3:
+                printf("Guess a number (1-6): ");
+                scanf("%d", &guess);
+
+                dice = (rand() % 6) + 1;
+                printf("Dice result: %d\n", dice);
+
+                if(guess == dice)
+                    printf("Correct! You win 🎉\n");
+                else
+                    printf("Wrong guess ❌\n");
+                break;
+
+            case 4:
+                printf("Goodbye!\n");
+                return 0;
+
+            default:
+                printf("Invalid choice!\n");
+        }
+    }
+
+    return 0;
+}
